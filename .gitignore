@@ -1,0 +1,30 @@
+## Visual Studio / MSBuild
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build output — only source files belong in git
+[Bb]in/
+[Oo]bj/
+
+## NuGet packages (restored automatically on build)
+packages/
+*.nupkg
+project.lock.json
+project.assets.json
+**/packages/
+**/.nuget/
+
+## Rhino compiled output (built from source)
+*.rhp
+
+## OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Rider / other IDEs
+.idea/
+*.DotSettings.user

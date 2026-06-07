@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>RhinoPLTExporter</AssemblyName>
+    <RootNamespace>RhinoPLTExporter</RootNamespace>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Output the .rhp alongside the .dll -->
+    <OutputType>Library</OutputType>
+
+    <!--
+      Debug: launch Rhino 8 automatically when you press F5.
+      Adjust the path if your Rhino is installed elsewhere.
+    -->
+    <StartAction>Program</StartAction>
+    <StartProgram>$(ProgramFiles)\Rhino 8\System\Rhino.exe</StartProgram>
+    <StartArguments>/nosplash /notemplate /runscript="-_PlugInManager _Load &quot;$(TargetPath)&quot; _Enter _Enter"</StartArguments>
+  </PropertyGroup>
+
+  <!-- ── Post-build: copy .dll → .rhp ────────────────────────────────── -->
+  <Target Name="CreateRhp" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll"
+          DestinationFiles="$(TargetDir)$(AssemblyName).rhp"
+          OverwriteReadOnlyFiles="true" />
+    <Message Importance="high"
+             Text="RHP created: $(TargetDir)$(AssemblyName).rhp" />
+  </Target>
+
+  <!-- ── NuGet references ─────────────────────────────────────────────── -->
+  <ItemGroup>
+    <!--
+      RhinoCommon ships as part of Rhino 8.
+      Reference it via the NuGet package so the SDK types resolve at build time.
+      Set ExcludeAssets so the DLL is NOT copied into the output folder
+      (Rhino provides it at runtime).
+    -->
+    <PackageReference Include="RhinoCommon" Version="8.*" ExcludeAssets="runtime" />
+    <PackageReference Include="Eto.Forms" Version="2.*" ExcludeAssets="runtime" />
+    <PackageReference Include="Eto.Platform.Wpf" Version="2.*" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>
