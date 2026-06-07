@@ -5,6 +5,18 @@ The format appears natively in **File → Export** as *"HPGL/PLT Laser Cutter (*
 
 ---
 
+## ⚡ Quick Install (no build required)
+
+1. Go to the [**Releases**](https://github.com/LawLaw09/RhinoPLTExporter/releases/latest) page.
+2. Download **`RhinoPLTExporter.rhp`** from the latest release.
+3. **Drag & drop** the `.rhp` file into any **Rhino 8** viewport.
+4. Click **Yes** when Rhino asks to load the plugin.
+
+That's it — *"HPGL/PLT Laser Cutter (*.plt)"* will now appear in **File → Export**.
+
+---
+
+
 ## Prerequisites
 
 | Requirement | Version |

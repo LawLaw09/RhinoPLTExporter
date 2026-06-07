@@ -1,0 +1,47 @@
+name: Build and Release RHP
+
+on:
+  push:
+    tags:
+      - 'v*'          # triggers on tags like v1.0, v1.2.3, etc.
+
+permissions:
+  contents: write     # needed to create GitHub Releases
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 7
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '7.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore RhinoPLTExporter/RhinoPLTExporter.csproj
+
+      - name: Build Release (x64)
+        run: >
+          dotnet build RhinoPLTExporter/RhinoPLTExporter.csproj
+          --configuration Release
+          --runtime win-x64
+          --no-self-contained
+          /p:Platform=x64
+
+      - name: Locate .rhp file
+        id: find_rhp
+        run: |
+          $rhp = Get-ChildItem -Recurse -Filter "*.rhp" | Select-Object -First 1
+          echo "RHP_PATH=$($rhp.FullName)" >> $env:GITHUB_OUTPUT
+          echo "RHP_NAME=$($rhp.Name)"     >> $env:GITHUB_OUTPUT
+        shell: pwsh
+
+      - name: Create GitHub Release and upload .rhp
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.find_rhp.outputs.RHP_PATH }}
+          generate_release_notes: true
